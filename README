@@ -1,0 +1,23 @@
+# Sistema IoT de registro de temperatura y humedad
+Bienvenido a mi repositorio de monitoreo ambiental basado en IoT. Este proyecto documenta la evolución de un sistema de captura de datos, desde una implementación básica local hasta una arquitectura escalable para centros de datos.
+
+# Estructura del Repositorio
+El repositorio se divide en dos etapas principales:
+   - Sistema Local: Un prototipo rápido diseñado para funcionar en un entorno XAMPP (Windows). Ideal para pruebas de concepto iniciales.
+   - Sistema Data Center: Una versión profesional escalada. Utiliza un servidor Ubuntu (VM), seguridad por API Key, y una base de datos normalizada para gestionar múltiples nodos sensores simultáneamente.
+
+# Conexión del Hardware
+Independientemente de la versión de software que utilices, la conexión física del sensor al microcontrolador es la misma. A continuación, se detalla el esquema de conexión utilizando un ESP32 y un sensor DHT22 (o DHT11).
+
+# Diagrama de Conexión
+Para que el sistema funcione correctamente, el cableado debe seguir este orden:
+   - VCC: Conectar al pin de 3.3V del ESP32.
+   - GND: Conectar al pin GND (Tierra) del ESP32.
+   - DATA: Conectar al GPIO 15 (definido en el código como pinDHT).
+
+Nota: Se recomienda una resistencia de pull-up de 4.7kΩ - 10kΩ entre VCC y DATA si tu sensor no viene en módulo con resistencia integrada.
+
+# Requisitos Generales
+   - Hardware: ESP32, Sensor DHT22, cables DuPont.
+   - Entorno: Arduino IDE con la librería DHTesp.
+   - Red: Todos los dispositivos deben estar en la misma red local para la comunicación con el servidor.

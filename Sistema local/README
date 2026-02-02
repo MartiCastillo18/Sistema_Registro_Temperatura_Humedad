@@ -1,0 +1,34 @@
+# Monitoreo IoT de Temperatura y Humedad (Prototipo Local)
+Este módulo representa la primera fase del proyecto. Consiste en un sistema de monitoreo ambiental que utiliza un ESP32 y un sensor DHT22 para recolectar datos y enviarlos mediante peticiones HTTP GET a un servidor local gestionado con XAMPP.
+
+# Características del Prototipo
+    - Captura en Tiempo Real: Lectura de datos cada 10 segundos.
+    - Base de Datos Relacional: Almacenamiento persistente en MySQL con marca de tiempo automática.
+    - Arquitectura Cliente-Servidor: El ESP32 actúa como cliente enviando parámetros por URL al script PHP.
+
+# Tecnologías y Herramientas
+    - Hardware: ESP32-WROOM-32, Sensor DHT22.
+    - Software de Servidor: XAMPP (Apache y MySQL).
+    - Lenguajes: C++ (Arduino), PHP 8.x, SQL.
+    - Librerías Arduino: WiFi.h, HTTPClient.h, DHTesp.h.
+
+# Requisitos Previos
+    - Tener instalado XAMPP en tu computadora.
+    - Contar con el IDE de Arduino configurado para placas ESP32.
+    - Estar conectado a la misma red WiFi tanto en la PC como en el ESP32.
+
+# Guía de Instalación y Configuración
+1. Preparación del Servidor (XAMPP)
+Abre el Panel de Control de XAMPP e inicia los módulos Apache y MySQL.
+
+Accede a http://localhost/phpmyadmin/.
+
+Crea una base de datos llamada sistema_temp_hum.
+
+En la pestaña SQL, pega y ejecuta el contenido del archivo sistema_temp_hum.sql para crear la tabla tbl_temp.
+
+2. Despliegue del Backend (PHP)
+Copia el archivo conexion.php dentro de la carpeta htdocs de tu instalación de XAMPP (usualmente en C:\xampp\htdocs\).
+
+3. Configuración del Microcontrolador (Arduino)
+Abre el archivo sensor_temperatura.ino y modifica las variables con tus credenciales de la red.

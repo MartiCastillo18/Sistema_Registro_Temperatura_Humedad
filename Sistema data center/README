@@ -1,0 +1,35 @@
+# Monitoreo de Data Center Multicentro (Escalado en Ubuntu Server)
+Este sistema representa la evolución del prototipo local hacia una infraestructura de grado servidor. Está diseñado para gestionar múltiples nodos sensores (ESP32) de forma simultánea, centralizando la información en un servidor dedicado Ubuntu con arquitectura LAMP.
+
+# Mejoras Clave vs. Sistema Local
+   - Seguridad: Implementación de una API_KEY para validar que solo tus dispositivos autorizados envíen datos.
+   - Método POST: Los datos ya no viajan visibles en la URL, se envían en el cuerpo de la petición.
+   - Normalización de DB: Relación 1:N entre la tabla devices (inventario de hardware) y readings (histórico de datos).
+   - Identificación Automática: El sistema reconoce el dispositivo por su Dirección MAC; si es nuevo, lo registra automáticamente; si ya existe, actualiza su IP local.
+
+# Stack Tecnológico
+   - SO Servidor: Ubuntu Server (Virtualizado en VM).
+   - Servidor Web: Apache2.
+   - Base de Datos: MariaDB / MySQL.
+   - Backend: PHP 8.x con PDO (Protección contra inyección SQL).
+   - Seguridad de Red: Firewall UFW activo.
+
+# Guía de Despliegue en Ubuntu
+1. Preparación del Servidor (Stack LAMP)
+Sigue los pasos documentados en el archivo comandos_ubuntu.txt. En resumen:
+   - Actualiza el sistema e instala Apache2, MariaDB y PHP.
+   - Configura el firewall para permitir tráfico web: sudo ufw allow 80/tcp.
+   - Obtén la IP de tu servidor con hostname -I.
+
+2. Configuración de la Base de Datos
+Ejecuta los comandos dentro de MariaDB para crear el esquema y el usuario de monitoreo
+
+3. Configuración de Scripts PHP
+Mueve los archivos db.php y post_data.php a /var/www/html/.
+
+4. Configuración de los Nodos (ESP32)
+En el archivo sensor_temp_datacenter.ino, personaliza lo siguiente:
+   - ssid y password: Credenciales de red.
+   - serverName: La IP de tu VM Ubuntu (ej. http://192.168.1.50/post_data.php).
+   - apiKey: Debe coincidir exactamente con la definida en post_data.php.
+   - sensorName y ubicacion: Para identificar visualmente tus pasillos o racks del "Data Center".

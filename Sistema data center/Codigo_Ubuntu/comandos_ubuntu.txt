@@ -1,0 +1,51 @@
+# Actualización de repositorios
+sudo apt update && sudo apt upgrade -y
+
+
+# 1- Instalación de LAMP
+# Instalación de Apache
+sudo apt install apache2 -y
+
+# Instalación de MariaDB 
+sudo apt install madiadb-server mariadb-client -y
+sudo mysql_secure_installation
+
+# Instalación PHP
+sudo apt install php libapache2-mod-php php-mysql -y
+
+# 2- Ajuste de red
+# Activación de Firewall
+sudo ufw allow 80/tcp
+sudo ufw enable
+
+# Ver la IP del equipo 
+hostname -I
+
+# 3- Iniciar MariaDB
+sudo systemctl start mariadb
+sudo mysql -u root -p
+
+# Pega el codigo del archivo temp_hum_system.sql 
+
+# Ingresa a MariaDB con el nuevo usuario
+mysql -u monitor_user -p 
+
+# 4- Código PHP
+# Activa apache y viaja a la carpeta para ver los archivos PHP
+sudo systemctl start apache2
+cd /var/www/html/
+ls
+sudo rm index.html
+
+# Crea el archivo db.php y pega el codigo del archivo
+sudo nano db.php
+
+# Crea el archivo post_data.php y crea el código del archivo
+sudo nano post_data.php
+
+# Damos permiso a apache sobre los archivos
+sudo chown -R www-data:www-data /var/www/html/
+sudo chmod -R 755 /var/www/html/
+
+# Verificar errores en nuestros códigos PHP
+sudo tail -f /var/log/apache2/error.log

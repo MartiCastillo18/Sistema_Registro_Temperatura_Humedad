@@ -1,0 +1,8 @@
+CREATE DATABASE sistema_temp_hum;
+
+CREATE TABLE tbl_temp(
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  temperatura FLOAT(5, 2) NOT NULL,
+  humedad FLOAT(5, 2) NOT NULL,
+  fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
